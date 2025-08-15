@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Content Recommendation System</title>
+    <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(120deg, #f6d365 0%, #fda085 100%);
+            font-family: 'Roboto', sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            background: #fff;
+            max-width: 500px;
+            margin: 40px auto 0 auto;
+            border-radius: 18px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+            padding: 36px 32px 32px 32px;
+            text-align: center;
+        }
+        h2 {
+            color: #f76b1c;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+        label {
+            font-weight: 500;
+            color: #333;
+        }
+        select, input[type="text"], input[type="submit"] {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0 18px 0;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-size: 1rem;
+        }
+        input[type="submit"] {
+            background: linear-gradient(90deg, #f7971e 0%, #ffd200 100%);
+            color: #fff;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        input[type="submit"]:hover {
+            background: linear-gradient(90deg, #ffd200 0%, #f7971e 100%);
+        }
+        .results {
+            margin-top: 30px;
+        }
+        ul, .results ul {
+            list-style: none;
+            padding: 0;
+        }
+        .results li {
+            background: #f9f9f9;
+            margin: 10px 0;
+            padding: 14px 18px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            font-size: 1.08rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .results li i {
+            color: #f76b1c;
+        }
+        .image-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            justify-content: center;
+            margin-top: 18px;
+        }
+        .image-grid img {
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            width: 180px;
+            height: 120px;
+            object-fit: cover;
+            transition: transform 0.2s;
+        }
+        .image-grid img:hover {
+            transform: scale(1.05);
+        }
+        .video-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+        }
+        .video-link a {
+            color: #f76b1c;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .video-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2><i class="fas fa-magic"></i> Content Recommendation System</h2>
+        <form method="post">
+            <label>Type:</label>
+            <select name="rec_type">
+                <option value="text" {% if rec_type=='text' %}selected{% endif %}>Text</option>
+                <option value="image" {% if rec_type=='image' %}selected{% endif %}>Image</option>
+                <option value="video" {% if rec_type=='video' %}selected{% endif %}>Video</option>
+                <option value="github" {% if rec_type=='github' %}selected{% endif %}>GitHub Profile</option>
+            </select><br>
+            <label>Enter your preference (e.g., Programming, Data Science, Cooking):</label><br>
+            <input name="preference" type="text" required placeholder="Type your interest...">
+            <input type="submit" value="Get Recommendations">
+        </form>
+        {% if recommended %}
+            <div class="results">
+                <h3>Recommended for you:</h3>
+                {% if rec_type == 'text' %}
+                    <ul>
+                    {% for item in recommended %}
+                        <li><i class="fas fa-book"></i> {{item['title']}} <span style="color:#aaa;font-size:0.95em;">({{item['category']}})</span></li>
+                    {% endfor %}
+                    </ul>
+                {% elif rec_type == 'image' %}
+                    <div class="image-grid">
+                    {% for img in recommended %}
+                        <img src="{{img}}" alt="Recommended image">
+                    {% endfor %}
+                    </div>
+                {% elif rec_type == 'video' %}
+                    <ul>
+                    {% for link in recommended %}
+                        <li class="video-link"><i class="fas fa-video"></i> <a href="{{link}}" target="_blank">Search for videos on YouTube</a></li>
+                    {% endfor %}
+                    </ul>
+                {% elif rec_type == 'github' %}
+                    <ul>
+                    {% for link in recommended %}
+                        <li class="video-link"><i class="fab fa-github"></i> <a href="{{link}}" target="_blank">Search GitHub repositories</a></li>
+                    {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
